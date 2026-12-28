@@ -68,3 +68,6 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto incluem:
 # DIAGRAMA RELACIONAL
 <img width="1344" height="756" alt="DIAGRAMA-RELACIONAL" src="https://github.com/user-attachments/assets/755f8e28-08f9-4418-9b70-5a1fe2004f43" />
 
+### Estrutura dos arquivos
+O projeto está organizado em arquivos responsáveis pela documentação, modelagem e implementação do banco de dados.
+Os scripts SQL estão separados conforme suas finalidades, incluindo a criação da estrutura, inserção de dados e execução de consultas e cenários de teste.
