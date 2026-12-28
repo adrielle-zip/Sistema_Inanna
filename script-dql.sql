@@ -27,3 +27,16 @@ INNER JOIN estabelecimento est ON a.id_estabelecimento = est.id_estabelecimento
 INNER JOIN profissional p ON a.id_profissional = p.id_profissional
 INNER JOIN servico s ON a.id_servico = s.id_servico
 ORDER BY a.data_agendamento, a.horario;
+
+-- DEMONSTRAÇÃO FINANCEIRA (Análise de Faturamento com Agregação)
+-- Exibe o total faturado (valores já pagos) agrupado por Unidade da Clínica.
+SELECT 
+    est.nome_fantasia AS 'Unidade Inanna',
+    COUNT(pag.id_pagamento) AS 'Qtd de Pagamentos Recebidos',
+    SUM(pag.valor) AS 'Total Faturado (R$)'
+FROM pagamento pag
+INNER JOIN agendamento a ON pag.id_agendamento = a.id_agendamento
+INNER JOIN estabelecimento est ON a.id_estabelecimento = est.id_estabelecimento
+WHERE pag.status = 'Pago'
+GROUP BY est.id_estabelecimento, est.nome_fantasia;
+
