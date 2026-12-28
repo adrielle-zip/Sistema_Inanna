@@ -163,3 +163,18 @@ CHECK (status_agendamento IN ('Agendado', 'Concluído', 'Cancelado', 'Não Compa
 
 ALTER TABLE agendamento
     MODIFY COLUMN horario TIME NOT NULL;
+
+
+-- Alteração 2: Tabela cliente
+-- Regra de negócio: Para campanhas de reativação e auditoria cadastral,
+-- a clínica passou a registrar se o cliente está ativo e a data da última atualização.
+LTER TABLE cliente
+    ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    ADD COLUMN data_ultima_atualizacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
+
+-- Regra de negócio: Alguns clientes informam nomes compostos longos ou nome social,
+-- exigindo ampliar o limite da coluna nome de VARCHAR(125) para VARCHAR(180).
+ALTER TABLE cliente
+MODIFY COLUMN nome VARCHAR(180) NOT NULL;
+--  Aqui eu estou verificando se o cliente realmente compareceu ao atendimento, se o cadastro ainda está ativo e quando foi atualizado pela ultima ve. Também aumentei o campo de nome para aceitar nomes 
+-- Compostos longos ou nome social, tudo usando ALTER TABLE sem precisar apagar o banco nem perder os dados antigos.
