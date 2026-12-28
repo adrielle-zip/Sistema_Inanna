@@ -54,3 +54,5 @@ O sistema contempla as seguintes funcionalidades:
 - Consulta ao histórico de atendimentos.
 
 
+### Tecnologia utilizadas
+As tecnologias e ferramentas utilizadas no desenvolvimento do projeto incluem:
