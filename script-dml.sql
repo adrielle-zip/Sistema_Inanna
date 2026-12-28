@@ -147,3 +147,8 @@ WHERE id_pagamento = 9002;
 UPDATE servico
 SET preco = 210.00
 WHERE id_servico = 501;
+
+-- Cenário 7 — Expurgo de Registros Inválidos (3 DELETES)
+-- 1. Remove cliente sem movimentação nem e-mail cadastrado (Lucas Almeida)
+DELETE FROM cliente
+WHERE id_cliente = 3;
