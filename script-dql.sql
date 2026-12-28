@@ -85,3 +85,11 @@ SELECT * FROM agendamento WHERE id_cliente = 3;
 -- cliente: (3, 'Lucas Almeida Santos')
 -- ClienteEmail: 0 linhas retornadas (sem dependência)
 -- agendamento: 0 linhas retornadas (sem dependência)
+
+-- Registro 2: Verificar se o e-mail secundário antigo da Juliana pode ser removido (tabela filha)
+SELECT id_cliente, email, tipo, principal
+FROM ClienteEmail
+WHERE id_cliente = 1 AND principal = FALSE;
+-- Resultado encontrado:
+-- (1, 'juliana.pessoal@email.com', 'Secundário', 0)
+-- Dependência: nenhuma (tabela filha direta).
