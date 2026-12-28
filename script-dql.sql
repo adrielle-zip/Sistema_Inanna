@@ -40,3 +40,12 @@ INNER JOIN estabelecimento est ON a.id_estabelecimento = est.id_estabelecimento
 WHERE pag.status = 'Pago'
 GROUP BY est.id_estabelecimento, est.nome_fantasia;
 
+-- INVESTIGAÇÃO PARA SANEAMENTO (UPDATES)
+-- 1 e 2. Clientes que precisam de ajuste de telefone/ativação/pontos
+SELECT id_cliente, nome, telefone, pontos_fidelidade, ativo
+FROM cliente
+WHERE id_cliente IN (1, 2, 3);
+-- Resultado encontrado:
+-- (1, 'Juliana Mendes Rocha', '84998887777', 0, 1)
+-- (2, 'Mariana Costa Souza', '84997776666', 0, 1)
+-- (3, 'Lucas Almeida Santos', '84996665555', 0, 1)
