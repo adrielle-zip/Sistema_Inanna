@@ -33,3 +33,20 @@ FOREIGN KEY (id_cliente)
 REFERENCES cliente(id_cliente)
 ON DELETE CASCADE
 );
+
+
+CREATE TABLE estabelecimento (
+id_estabelecimento INT UNSIGNED NOT NULL PRIMARY KEY,
+cnpj VARCHAR(14) NOT NULL UNIQUE,
+razao_social VARCHAR(150) NOT NULL,
+nome_fantasia VARCHAR(100),
+telefone VARCHAR(20),
+-- vou colocar agora um atributo composto que eu consigo desmembrar ele que é o endereço.
+logradouro VARCHAR(150) NOT NULL,
+numero VARCHAR(10) NOT NULL,
+bairro VARCHAR(60) NOT NULL,
+cidade VARCHAR(60) NOT NULL,
+uf VARCHAR(2) NOT NULL,
+cep VARCHAR(8) NOT NULL
+);
+
