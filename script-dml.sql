@@ -156,3 +156,7 @@ WHERE id_cliente = 3;
 -- 2. Remove e-mail secundário obsoleto da cliente Juliana
 DELETE FROM ClienteEmail
 WHERE id_cliente = 1 AND email = 'juliana.pessoal@email.com';
+
+-- 3. Remove categoria sem nenhum serviço vinculado
+DELETE FROM categoria
+WHERE id_categoria = 5;
