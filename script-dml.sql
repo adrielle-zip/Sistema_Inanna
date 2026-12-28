@@ -55,3 +55,14 @@ INSERT INTO servico (id_servico, id_profissional, id_categoria, nome, descricao,
 (503, 200, 3, 'Preenchimento Labial', 'Escultura e volume labial com ácido hialurônico (1ml)', 1200.00),
 (504, 400, 2, 'Drenagem Linfática Método Renata', 'Massagem corporal para redução de retenção de líquidos', 220.00),
 (505, 500, 4, 'Intradermoterapia Capilar', 'Aplicação de vitaminas diretamente no couro cabeludo', 450.00);
+
+-- Cenário 4 — Inauguração e Cadastro dos Primeiros Clientes:
+-- Na primeira semana de funcionamento, cinco clientes realizaram o cadastro no sistema e informaram seus endereços de e-mail para receber confirmações.
+
+-- Inserindo Clientes 
+INSERT INTO cliente (id_cliente, nome, CPF, data_nascimento, telefone) VALUES
+(1, 'Juliana Mendes Rocha', '11122233344', '1995-05-12', '84998887777'),
+(2, 'Mariana Costa Souza', '22233344455', '1988-10-22', '84997776666'),
+(3, 'Lucas Almeida Santos', '33344455566', '2000-02-15', '84996665555'),
+(4, 'Camila Ferreira Dias', '44411122233', '1992-08-30', '84995551234'),
+(5, 'Pedro Henrique Alves', '55522233344', '1985-12-05', '84994445678');
