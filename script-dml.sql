@@ -101,3 +101,8 @@ INSERT INTO pagamento (id_pagamento, valor, data_pagamento, forma_pagamento, sta
 UPDATE cliente
 SET pontos_fidelidade = 103
 WHERE id_cliente = 1;
+
+-- 2. Atualiza telefone de contato da Mariana
+UPDATE cliente
+SET telefone = '84999990001'
+WHERE id_cliente = 2;
