@@ -28,3 +28,12 @@ INSERT INTO profissional (id_profissional, nome, cpf, telefone, cargo, status) V
 (300, 'Carla Vieira', '66677788899', '84993332222', 'Esteticista', 'Ativo'),
 (400, 'Fernanda Lima', '77788899900', '84992221111', 'Fisioterapeuta Dermatofuncional', 'Ativo'),
 (500, 'Dr. Rafael Costa', '88899900011', '84991110000', 'Tricologista', 'Ativo');
+
+-- Inserindo E-mails dos Profissionais
+INSERT INTO ProfissionalEmail (id_profissional, email, tipo, ativo) VALUES
+(100, 'dra.beatriz@inanna.com', 'Corporativo', TRUE),
+(200, 'dr.thiago@inanna.com', 'Corporativo', TRUE),
+(300, 'carla.estetica@inanna.com', 'Corporativo', TRUE),
+(400, 'fernanda.fisio@inanna.com', 'Corporativo', TRUE),
+(500, 'dr.rafael@inanna.com', 'Corporativo', TRUE);
+
