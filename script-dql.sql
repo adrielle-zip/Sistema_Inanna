@@ -131,3 +131,20 @@ ORDER BY a.data_agendamento DESC, pag.valor DESC;
 -- | 1003 | 11/11/2026 | Mariana Costa Souza  | Inanna - Unidade Tirol      | Dr. Thiago Medeiros   | Preenchimento Labial             | 1200.00    | Agendado  |
 -- | 1002 | 10/11/2026 | Juliana Mendes Rocha | Inanna - Unidade Ponta Negra| Dra. Beatriz Pinheiro | Aplicação de Toxina Botulínica   | 850.00     | Concluído |
 -- | 1001 | 10/11/2026 | Juliana Mendes Rocha | Inanna - Unidade Ponta Negra| Carla Vieira          | Limpeza de Pele Profunda         | 180.00     | Concluído |
+
+-- 3.2. Relatório de Ociosidade ou Pendências (LEFT JOIN + WHERE ... IS NULL)
+-- Pergunta de negócio: Quais unidades cadastradas ou serviços/clientes não possuem
+-- nenhuma movimentação de agendamento ou pagamento registrada?
+SELECT 
+    est.id_estabelecimento AS 'ID Unidade',
+    est.nome_fantasia AS 'Unidade',
+    a.id_agendamento AS 'Agendamento',
+    pag.id_pagamento AS 'Pagamento'
+FROM estabelecimento est
+LEFT JOIN agendamento a ON est.id_estabelecimento = a.id_estabelecimento
+LEFT JOIN pagamento pag ON a.id_agendamento = pag.id_agendamento
+WHERE a.id_agendamento IS NULL
+ORDER BY est.nome_fantasia ASC;
+-- Resultado tabular:
+-- | ID Unidade | Unidade                      | Agendamento | Pagamento |
+-- | 50         | Inanna - Unidade Capim Macio | NULL        | NULL      |
