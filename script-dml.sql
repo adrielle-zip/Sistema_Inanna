@@ -37,3 +37,13 @@ INSERT INTO ProfissionalEmail (id_profissional, email, tipo, ativo) VALUES
 (400, 'fernanda.fisio@inanna.com', 'Corporativo', TRUE),
 (500, 'dr.rafael@inanna.com', 'Corporativo', TRUE);
 
+-- Cenário 3 — Montagem do Catálogo de Categorias e Serviços:
+-- A diretoria definiu as 5 grandes categorias de tratamento da clínica e cadastrou os 5 procedimentos iniciais com seus valores e responsáveis técnicos.
+
+-- Inserindo Categorias de Serviços
+INSERT INTO categoria (id_categoria, nome, descricao, ativa) VALUES
+(1, 'Facial', 'Procedimentos voltados para o cuidado e rejuvenescimento do rosto', TRUE),
+(2, 'Corporal', 'Procedimentos voltados para redução de medidas e contorno corporal', TRUE),
+(3, 'Injetáveis', 'Aplicação de toxinas e preenchedores estéticos', TRUE),
+(4, 'Capilar', 'Tratamentos para fortalecimento e saúde do couro cabeludo', TRUE),
+(5, 'Laser e Depilação', 'Procedimentos com tecnologia a laser de alta precisão', TRUE);
