@@ -33,7 +33,7 @@ Estabelecimentos de beleza e estética precisam administrar diariamente diversas
 4. Associe profissionais aos estabelecimentos onde trabalham;
 5. Defina quais serviços podem ser realizados pelos profissionais;
 6. Cadastre clientes;
-7. Registre agendamnetos;
+7. Registre agendamentos;
 8. Registre pagamentos;
 9. Acompanhe o histórico dos atendimentos.
 
@@ -54,7 +54,7 @@ O sistema contempla as seguintes funcionalidades:
 - Consulta ao histórico de atendimentos.
 
 
-### Tecnologia utilizadas
+### Tecnologias utilizadas
 As tecnologias e ferramentas utilizadas no desenvolvimento do projeto incluem:
 
 - SQL: Linguagem utilizada para definição e manipulação de dados;
@@ -71,3 +71,22 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto incluem:
 ### Estrutura dos arquivos
 O projeto está organizado em arquivos responsáveis pela documentação, modelagem e implementação do banco de dados.
 Os scripts SQL estão separados conforme suas finalidades, incluindo a criação da estrutura, inserção de dados e execução de consultas e cenários de teste.
+
+### Como executar o projeto 
+Para reproduzir a estrutura do banco de dados:
+
+1. Instale e configure o SGBD utilizado no projeto.
+2. Crie um banco de dados para o Inanna.
+3. Abra os arquivos SQL em uma ferramenta compatível com o SGBD.
+4. Execute os scripts de implementação na ordem necessária.
+5. Execute os cenários de teste para verificar o funcionamento da estrutura.
+
+**Observação:** A execução deve respeitar as depedências entre tabelas e a ordem de criação definida nos scripts.
+
+### Status do projeto
+O projeto contempla a definição dos requisitos, a modelagem do banco de dados e a implementação por meio de scripts SQL e cenários de teste.
+
+---
+### *Autora*
+Desenvolvido por Adrielle Moura.
+
