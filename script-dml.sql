@@ -126,3 +126,8 @@ WHERE id_agendamento = 1002;
 UPDATE agendamento
 SET status_agendamento = 'Concluído'
 WHERE id_agendamento = 1004;
+
+-- 7. Atualiza pontos gerados do pagamento 9001 e baixa o pagamento 9003 (Pago)
+UPDATE pagamento
+SET pontos_gerados = 18
+WHERE id_pagamento = 9001;
