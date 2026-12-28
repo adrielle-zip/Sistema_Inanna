@@ -49,3 +49,12 @@ WHERE id_cliente IN (1, 2, 3);
 -- (1, 'Juliana Mendes Rocha', '84998887777', 0, 1)
 -- (2, 'Mariana Costa Souza', '84997776666', 0, 1)
 -- (3, 'Lucas Almeida Santos', '84996665555', 0, 1)
+
+-- 3, 4 e 5. Agendamentos já realizados ou que precisam atualizar o status_agendamento
+SELECT id_agendamento, data_agendamento, id_cliente, status_agendamento
+FROM agendamento
+WHERE id_agendamento IN (1001, 1002, 1004);
+-- Resultado encontrado:
+-- (1001, '2026-11-10', 1, 'Agendado')
+-- (1002, '2026-11-10', 1, 'Agendado')
+-- (1004, '2026-11-12', 4, 'Agendado')
