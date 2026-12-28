@@ -82,3 +82,10 @@ FOREIGN KEY (id_profissional)
 REFERENCES profissional(id_profissional)
 ON DELETE CASCADE
 );
+
+CREATE TABLE categoria (
+id_categoria INT UNSIGNED NOT NULL PRIMARY KEY,
+nome VARCHAR(150) NOT NULL UNIQUE,
+descricao VARCHAR(150) NOT NULL,
+ativa BOOLEAN NOT NULL DEFAULT TRUE
+);
