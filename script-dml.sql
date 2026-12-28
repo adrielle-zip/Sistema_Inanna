@@ -10,3 +10,12 @@ INSERT INTO estabelecimento (id_estabelecimento, cnpj, razao_social, nome_fantas
 (30, '11222333000144', 'Inanna Estetica Petropolis Ltda', 'Inanna - Unidade Petrópolis', '8432194003', 'Avenida Afonso Pena', '640', 'Petrópolis', 'Natal', 'RN', '59020100'),
 (40, '22333444000155', 'Inanna Estetica Lagoa Nova Ltda', 'Inanna - Unidade Lagoa Nova', '8432194004', 'Avenida Senador Salgado Filho', '1800', 'Lagoa Nova', 'Natal', 'RN', '59056000'),
 (50, '33444555000166', 'Inanna Estetica Capim Macio Ltda', 'Inanna - Unidade Capim Macio', '8432194005', 'Avenida Ayrton Senna', '950', 'Capim Macio', 'Natal', 'RN', '59080100');
+
+-- Inserindo E-mails dos Estabelecimentos
+INSERT INTO EstabelecimentoEmail (id_estabelecimento, email, setor, ativo) VALUES
+(10, 'pontanegra@inannaestetica.com', 'Recepção', TRUE),
+(20, 'tirol@inannaestetica.com', 'Recepção', TRUE),
+(30, 'petropolis@inannaestetica.com', 'Agendamentos', TRUE),
+(40, 'lagoanova@inannaestetica.com', 'Recepção', TRUE),
+(50, 'capimmacio@inannaestetica.com', 'Financeiro', TRUE);
+
