@@ -1,0 +1,12 @@
+-- 5. INSERÇÃO DE DADOS (DML) - POVOAMENTO DO BANCO DE DADOS (CLÍNICA INANNA)
+
+-- Cenário 1 — Configuração Inicial das Unidades e Contatos (Dados Base):
+-- Antes de abrir as portas, a rede Inanna cadastrou suas 5 unidades físicas em Natal/RN e seus respectivos e-mails de atendimento.
+
+-- Inserindo Estabelecimentos (Clínicas/Unidades)
+INSERT INTO estabelecimento (id_estabelecimento, cnpj, razao_social, nome_fantasia, telefone, logradouro, numero, bairro, cidade, uf, cep) VALUES
+(10, '12345678000199', 'Inanna Estetica Corporea Ltda', 'Inanna - Unidade Ponta Negra', '8432194001', 'Avenida Engenheiro Roberto Freire', '2920', 'Ponta Negra', 'Natal', 'RN', '59090000'),
+(20, '98765432000188', 'Inanna Estetica Facial Ltda', 'Inanna - Unidade Tirol', '8432194002', 'Avenida Hermes da Fonseca', '1150', 'Tirol', 'Natal', 'RN', '59020000'),
+(30, '11222333000144', 'Inanna Estetica Petropolis Ltda', 'Inanna - Unidade Petrópolis', '8432194003', 'Avenida Afonso Pena', '640', 'Petrópolis', 'Natal', 'RN', '59020100'),
+(40, '22333444000155', 'Inanna Estetica Lagoa Nova Ltda', 'Inanna - Unidade Lagoa Nova', '8432194004', 'Avenida Senador Salgado Filho', '1800', 'Lagoa Nova', 'Natal', 'RN', '59056000'),
+(50, '33444555000166', 'Inanna Estetica Capim Macio Ltda', 'Inanna - Unidade Capim Macio', '8432194005', 'Avenida Ayrton Senna', '950', 'Capim Macio', 'Natal', 'RN', '59080100');
