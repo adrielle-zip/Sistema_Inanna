@@ -70,3 +70,15 @@ telefone VARCHAR(20) NOT NULL,
 cargo VARCHAR(50) NOT NULL,
 status VARCHAR(20) NOT NULL DEFAULT 'Ativo'
 );
+
+CREATE TABLE ProfissionalEmail (
+id_profissional INT UNSIGNED NOT NULL,
+email VARCHAR(100) NOT NULL,
+tipo VARCHAR(20) NOT NULL DEFAULT 'Corporativo',
+ativo BOOLEAN NOT NULL DEFAULT TRUE,
+PRIMARY KEY (id_profissional, email),
+CONSTRAINT FK_profissional_email
+FOREIGN KEY (id_profissional)
+REFERENCES profissional(id_profissional)
+ON DELETE CASCADE
+);
