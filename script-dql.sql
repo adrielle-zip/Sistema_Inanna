@@ -148,3 +148,31 @@ ORDER BY est.nome_fantasia ASC;
 -- Resultado tabular:
 -- | ID Unidade | Unidade                      | Agendamento | Pagamento |
 -- | 50         | Inanna - Unidade Capim Macio | NULL        | NULL      |
+
+-- 3.3. Relatório de Indicadores e Agrupamento (INNER JOIN + GROUP BY + Agregação)
+-- Pergunta de negócio: Qual o volume de atendimentos, faturamento total e ticket médio
+-- já pago em cada unidade da rede Inanna, ordenado da maior receita para a menor?
+SELECT 
+    est.nome_fantasia AS 'Unidade Inanna',
+    COUNT(pag.id_pagamento) AS 'Qtd Pagamentos',
+    SUM(pag.valor) AS 'Faturamento Total (R$)',
+    ROUND(AVG(pag.valor), 2) AS 'Ticket Médio (R$)'
+FROM pagamento pag
+INNER JOIN agendamento a ON pag.id_agendamento = a.id_agendamento
+INNER JOIN estabelecimento est ON a.id_estabelecimento = est.id_estabelecimento
+WHERE pag.status = 'Pago'
+GROUP BY est.id_estabelecimento, est.nome_fantasia
+ORDER BY SUM(pag.valor) DESC;
+-- Resultado tabular:
+-- | Unidade Inanna               | Qtd Pagamentos | Faturamento Total (R$) | Ticket Médio (R$) |
+-- | Inanna - Unidade Tirol       | 1              | 1200.00                | 1200.00           |
+-- | Inanna - Unidade Ponta Negra | 2              | 1030.00                | 515.00            |
+-- | Inanna - Unidade Lagoa Nova  | 1              | 450.00                 | 450.00            |
+-- | Inanna - Unidade Petrópolis  | 1              | 220.00                 | 220.00            |
+
+-- Aqui eu vou estar usando o INNER JOIN para cruzar pagamento, agendamento e estabelecimentos; filtro só os pagamentos confirmados com o WHERE; agrupo por unidade com o GROUP BY
+-- E aplico três funções de agregação: COUNT para a quantidade de atendimento, SUM para o faturamento total e AVG para o ticket médio, ordenando do maior faturamento para o menor.
+-- COUNT é quantos pagamentos aquela unidade recebeu.
+-- SUM soma os valores 
+-- AVG calcula a média, o ticket médio,quanto em média cada pagamento rendeu.
+-- SUM DESC coloca de forma decrescente da que mais faturou para a que menos faturou.
