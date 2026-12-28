@@ -18,3 +18,18 @@ telefone VARCHAR(20),
 -- Isso serve para colocar o programa fidelidade 
 pontos_fidelidade INT UNSIGNED NOT NULL DEFAULT 0
 );
+
+-- Faremos uma outra tabela de email por causa da primeira norma, mantendo a sua atomicidade
+CREATE TABLE ClienteEmail (
+id_cliente INT UNSIGNED NOT NULL,
+email VARCHAR(100) NOT NULL,
+tipo VARCHAR(20) NOT NULL DEFAULT 'Pessoal',
+principal BOOLEAN NOT NULL DEFAULT TRUE,
+-- Colocaremos uma chave primaria composta
+PRIMARY KEY (id_cliente, email),
+-- Agora vamos colocar a nossa chave estrangeira e referenciar para que ela possa procurar na tabela certa.
+CONSTRAINT FK_cliente_email
+FOREIGN KEY (id_cliente)
+REFERENCES cliente(id_cliente)
+ON DELETE CASCADE
+);
