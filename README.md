@@ -56,3 +56,8 @@ O sistema contempla as seguintes funcionalidades:
 
 ### Tecnologia utilizadas
 As tecnologias e ferramentas utilizadas no desenvolvimento do projeto incluem:
+
+- SQL: Linguagem utilizada para definição e manipulação de dados;
+- SGBD: MySQL
+- Ferramentas de modelagem: MySQL Workbench, diagrams.net (Draw.io)
+- Git e Github: Controle de versão e gerenciamento do projeto.
