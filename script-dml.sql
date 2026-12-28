@@ -131,3 +131,8 @@ WHERE id_agendamento = 1004;
 UPDATE pagamento
 SET pontos_gerados = 18
 WHERE id_pagamento = 9001;
+
+-- 8. Atualiza pontos gerados do pagamento 9002 (fecha os 103 pontos da Juliana: 18 + 35)
+UPDATE pagamento
+SET pontos_gerados = 85
+WHERE id_pagamento = 9002;
