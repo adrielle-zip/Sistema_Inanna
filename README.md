@@ -61,3 +61,8 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto incluem:
 - SGBD: MySQL
 - Ferramentas de modelagem: MySQL Workbench, diagrams.net (Draw.io)
 - Git e Github: Controle de versão e gerenciamento do projeto.
+
+# DIAGRAMA ENTIDADE E RELACIONAMENTO
+<img width="1344" height="756" alt="DIAGRAMA-ER" src="https://github.com/user-attachments/assets/dc3658ea-dd53-47ee-88cf-2d49fd424b1a" />
+
+
