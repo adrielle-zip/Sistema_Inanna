@@ -89,3 +89,21 @@ nome VARCHAR(150) NOT NULL UNIQUE,
 descricao VARCHAR(150) NOT NULL,
 ativa BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+CREATE TABLE servico (
+id_servico INT UNSIGNED NOT NULL PRIMARY KEY,
+id_profissional INT UNSIGNED NOT NULL,
+id_categoria INT UNSIGNED NOT NULL,
+nome VARCHAR(100) NOT NULL,
+descricao VARCHAR(150) NOT NULL,
+-- eu procurei porque eu nao sabia como colocar so o preço qual tipo seria o melhor e coloquei DECIMAL 
+preco DECIMAL(10, 2) NOT NULL CHECK (preco > 0),
+-- vou colocar uma referencia ao profissional, até porque não existiria serviço sem profissional.
+CONSTRAINT FK_servico_profissional
+FOREIGN KEY (id_profissional)
+REFERENCES profissional(id_profissional)
+ON DELETE CASCADE,
+CONSTRAINT FK_servico_categoria
+FOREIGN KEY (id_categoria)
+REFERENCES categoria(id_categoria)
+);
