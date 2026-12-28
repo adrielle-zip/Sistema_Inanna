@@ -93,3 +93,12 @@ WHERE id_cliente = 1 AND principal = FALSE;
 -- Resultado encontrado:
 -- (1, 'juliana.pessoal@email.com', 'Secundário', 0)
 -- Dependência: nenhuma (tabela filha direta).
+
+-- Registro 3: Verificar categoria sem serviços vinculados ('Laser e Depilação', id_categoria = 5)
+SELECT c.id_categoria, c.nome, s.id_servico
+FROM categoria c
+LEFT JOIN servico s ON c.id_categoria = s.id_categoria
+WHERE c.id_categoria = 5;
+-- Resultado encontrado:
+-- (5, 'Laser e Depilação', NULL)
+-- Dependência: 0 serviços vinculados, exclusão direta segura.
