@@ -47,3 +47,11 @@ INSERT INTO categoria (id_categoria, nome, descricao, ativa) VALUES
 (3, 'Injetáveis', 'Aplicação de toxinas e preenchedores estéticos', TRUE),
 (4, 'Capilar', 'Tratamentos para fortalecimento e saúde do couro cabeludo', TRUE),
 (5, 'Laser e Depilação', 'Procedimentos com tecnologia a laser de alta precisão', TRUE);
+
+-- Inserindo Serviços (Associados aos seus respectivos Profissionais executores)
+INSERT INTO servico (id_servico, id_profissional, id_categoria, nome, descricao, preco) VALUES
+(501, 300, 1, 'Limpeza de Pele Profunda', 'Extração de impurezas, hidratação e peeling de diamante', 180.00),
+(502, 100, 3, 'Aplicação de Toxina Botulínica', 'Aplicação de botox na região da testa e olhos (por região)', 850.00),
+(503, 200, 3, 'Preenchimento Labial', 'Escultura e volume labial com ácido hialurônico (1ml)', 1200.00),
+(504, 400, 2, 'Drenagem Linfática Método Renata', 'Massagem corporal para redução de retenção de líquidos', 220.00),
+(505, 500, 4, 'Intradermoterapia Capilar', 'Aplicação de vitaminas diretamente no couro cabeludo', 450.00);
