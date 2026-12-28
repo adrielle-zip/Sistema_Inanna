@@ -74,3 +74,14 @@ FROM servico
 WHERE id_servico = 501;
 -- Resultado encontrado:
 -- (501, 'Limpeza de Pele Profunda', 180.00)
+
+-- INVESTIGAÇÃO PARA EXPURGO (DELETES)
+
+-- Registro 1: Verificar se o cliente Lucas Almeida (id_cliente = 3) possui e-mail ou agendamento
+SELECT id_cliente, nome FROM cliente WHERE id_cliente = 3;
+SELECT * FROM ClienteEmail WHERE id_cliente = 3;
+SELECT * FROM agendamento WHERE id_cliente = 3;
+-- Resultado encontrado:
+-- cliente: (3, 'Lucas Almeida Santos')
+-- ClienteEmail: 0 linhas retornadas (sem dependência)
+-- agendamento: 0 linhas retornadas (sem dependência)
