@@ -66,3 +66,13 @@ INSERT INTO cliente (id_cliente, nome, CPF, data_nascimento, telefone) VALUES
 (3, 'Lucas Almeida Santos', '33344455566', '2000-02-15', '84996665555'),
 (4, 'Camila Ferreira Dias', '44411122233', '1992-08-30', '84995551234'),
 (5, 'Pedro Henrique Alves', '55522233344', '1985-12-05', '84994445678');
+
+-- Inserindo E-mails dos Clientes (1FN: Atribuo Multivalorado resolvido)
+INSERT INTO ClienteEmail (id_cliente, email, tipo, principal) VALUES
+(1, 'juliana.mendes@email.com', 'Pessoal', TRUE),
+(1, 'juliana.pessoal@email.com', 'Secundário', FALSE), -- Juliana com 2 e-mails cadastrados
+(2, 'mariana.costa@email.com', 'Pessoal', TRUE),
+(4, 'camila.dias@email.com', 'Trabalho', TRUE),
+(5, 'pedro.alves@email.com', 'Pessoal', TRUE);
+-- Lucas Almeida (id_cliente 3) escolheu não cadastrar e-mail.
+
