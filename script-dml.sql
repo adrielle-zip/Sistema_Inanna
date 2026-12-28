@@ -136,3 +136,9 @@ WHERE id_pagamento = 9001;
 UPDATE pagamento
 SET pontos_gerados = 85
 WHERE id_pagamento = 9002;
+
+-- 9. Atualiza pontos gerados do pagamento 9003 (Pago) e registra os pontos gerados
+UPDATE pagamento
+SET pontos_gerados = 85
+SET status = 'Pago', pontos_gerados = 120
+WHERE id_pagamento = 9002;
