@@ -107,3 +107,27 @@ CONSTRAINT FK_servico_categoria
 FOREIGN KEY (id_categoria)
 REFERENCES categoria(id_categoria)
 );
+
+
+CREATE TABLE agendamento (
+id_agendamento INT UNSIGNED NOT NULL PRIMARY KEY,
+-- vou colocar datas e horarios separados para facilitar as buscas na agenda
+data_agendamento DATE NOT NULL,
+horario TIME NOT NULL,
+-- Descobri que se usa TEXT caso o cliente queira escrever um texto longo
+observacao TEXT NULL,
+-- Agora tenho que colocar as minhas chaves estrangeiras
+id_cliente INT UNSIGNED NOT NULL,
+id_estabelecimento INT UNSIGNED NOT NULL,
+id_profissional INT UNSIGNED NOT NULL,
+id_servico INT UNSIGNED NOT NULL,
+-- agora preciso criar as restrições 
+CONSTRAINT FK_agendamento_cliente
+  FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente),
+CONSTRAINT FK_agendamento_estabelecimento
+   FOREIGN KEY (id_estabelecimento) REFERENCES estabelecimento(id_estabelecimento),
+CONSTRAINT FK_agendamento_profissional
+    FOREIGN KEY (id_profissional) REFERENCES profissional(id_profissional),
+CONSTRAINT FK_agendamento_servico
+    FOREIGN KEY (id_servico) REFERENCES servico(id_servico)
+);
