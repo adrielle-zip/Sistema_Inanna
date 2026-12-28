@@ -142,3 +142,8 @@ UPDATE pagamento
 SET pontos_gerados = 85
 SET status = 'Pago', pontos_gerados = 120
 WHERE id_pagamento = 9002;
+
+-- 10. Reajusta preço da Limpeza de Pele Profunda
+UPDATE servico
+SET preco = 210.00
+WHERE id_servico = 501;
