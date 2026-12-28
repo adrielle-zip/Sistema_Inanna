@@ -106,3 +106,8 @@ WHERE id_cliente = 1;
 UPDATE cliente
 SET telefone = '84999990001'
 WHERE id_cliente = 2;
+
+-- 3. Atualiza status cadastral de Lucas para inativo antes da análise de expurgo
+UPDATE cliente
+SET ativo = FALSE
+WHERE id_cliente = 3;
