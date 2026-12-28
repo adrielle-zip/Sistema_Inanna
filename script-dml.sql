@@ -152,3 +152,7 @@ WHERE id_servico = 501;
 -- 1. Remove cliente sem movimentação nem e-mail cadastrado (Lucas Almeida)
 DELETE FROM cliente
 WHERE id_cliente = 3;
+
+-- 2. Remove e-mail secundário obsoleto da cliente Juliana
+DELETE FROM ClienteEmail
+WHERE id_cliente = 1 AND email = 'juliana.pessoal@email.com';
