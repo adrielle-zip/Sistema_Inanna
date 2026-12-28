@@ -22,3 +22,5 @@ O sistema foi pensado para atender diferentes tipos de estabelecimentos utilizan
 - Pagamentos;
 - Fidelidade
 
+## Problema
+Estabelecimentos de beleza e estética precisam administrar diariamente diversas informações relacionadas aos seus clientes, profissionais, serviços, horários, e pagamentos. Quando essas informações não são centralizadas, podem ocorrer conflitos de horários, dificuldade para localizar informações de clientes, dificuldade para controlar serviços oferecidos, falta de organização dos profissionais, dificuldade no acompanhamento dos agendamentos e inconsistências nos registros do pagamento. O Inanna busca solucionar esse problema por meio da centralização e organização dessas informações em uma estrutura de banco de dados relacional.
