@@ -61,3 +61,12 @@ FOREIGN KEY (id_estabelecimento)
 REFERENCES estabelecimento(id_estabelecimento)
 ON DELETE CASCADE
 );
+
+CREATE TABLE profissional (
+id_profissional INT UNSIGNED NOT NULL PRIMARY KEY,
+nome VARCHAR(150) NOT NULL,
+cpf CHAR(11) NOT NULL UNIQUE CHECK (CPF REGEXP '^[0-9]{11}$'),
+telefone VARCHAR(20) NOT NULL,
+cargo VARCHAR(50) NOT NULL,
+status VARCHAR(20) NOT NULL DEFAULT 'Ativo'
+);
