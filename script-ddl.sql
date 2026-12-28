@@ -50,3 +50,14 @@ uf VARCHAR(2) NOT NULL,
 cep VARCHAR(8) NOT NULL
 );
 
+CREATE TABLE EstabelecimentoEmail (
+id_estabelecimento INT UNSIGNED NOT NULL,
+email VARCHAR(100) NOT NULL,
+setor VARCHAR(30) NOT NULL DEFAULT 'Atendimento',
+ativo BOOLEAN NOT NULL DEFAULT TRUE,
+PRIMARY KEY (id_estabelecimento, email),
+CONSTRAINT FK_estabelecimento_email
+FOREIGN KEY (id_estabelecimento)
+REFERENCES estabelecimento(id_estabelecimento)
+ON DELETE CASCADE
+);
