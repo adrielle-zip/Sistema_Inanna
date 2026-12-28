@@ -76,3 +76,13 @@ INSERT INTO ClienteEmail (id_cliente, email, tipo, principal) VALUES
 (5, 'pedro.alves@email.com', 'Pessoal', TRUE);
 -- Lucas Almeida (id_cliente 3) escolheu não cadastrar e-mail.
 
+-- Cenário 5 — Primeiros Agendamentos e Movimentação Financeira:
+-- Com o sistema em operação, os clientes agendaram seus procedimentos nas unidades de Natal e efetuaram os pagamentos via Pix e Cartão.
+
+-- Inserindo Agendamentos (Conectando Cliente, Unidade, Profissional e Serviço)
+INSERT INTO agendamento (id_agendamento, data_agendamento, horario, observacao, id_cliente, id_estabelecimento, id_profissional, id_servico) VALUES
+(1001, '2026-11-10', '14:00:00', 'Cliente informou ter pele muito sensível.', 1, 10, 300, 501),
+(1002, '2026-11-10', '15:30:00', NULL, 1, 10, 100, 502), -- Juliana fará dois procedimentos no mesmo dia!
+(1003, '2026-11-11', '10:00:00', 'Retorno de procedimento anterior.', 2, 20, 200, 503),
+(1004, '2026-11-12', '09:00:00', 'Primeira sessão do pacote corporal.', 4, 30, 400, 504),
+(1005, '2026-11-12', '16:00:00', 'Avaliação de queda capilar.', 5, 40, 500, 505);
