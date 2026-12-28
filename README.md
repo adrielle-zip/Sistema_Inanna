@@ -36,3 +36,21 @@ Estabelecimentos de beleza e estética precisam administrar diariamente diversas
 7. Registre agendamnetos;
 8. Registre pagamentos;
 9. Acompanhe o histórico dos atendimentos.
+
+
+### Funcionalidades
+O sistema contempla as seguintes funcionalidades:
+
+- Gerenciamento de estabelecimentos;
+- Cadastro e gerenciamento de clientes;
+- Cadastro e gerenciamento de profissionais;
+- Organização de serviços por categorias;
+- Associação de profissionais aos estabelecimentos;
+- Associação de profissionais aos serviços;
+- Gerenciamento da disponibilidade dos profissionais;
+- Registro e acompanhamento de agendamentos;
+- Registro de pagamentos;
+- Controle do programa fidelidade;
+- Consulta ao histórico de atendimentos.
+
+
