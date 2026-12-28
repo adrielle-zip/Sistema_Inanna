@@ -95,3 +95,9 @@ INSERT INTO pagamento (id_pagamento, valor, data_pagamento, forma_pagamento, sta
 (9004, 220.00, '2026-11-12', 'Cartão de Débito', 'Pago', 1004),
 (9005, 450.00, '2026-11-12', 'Dinheiro', 'Pago', 1005);
 
+-- Cenário 6 — Auditoria e Atualização Cadastral/Operacional (10 UPDATES)
+
+-- 1. Atualiza pontos de fidelidade da Juliana após pagamentos confirmados
+UPDATE cliente
+SET pontos_fidelidade = 103
+WHERE id_cliente = 1;
