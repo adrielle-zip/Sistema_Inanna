@@ -121,3 +121,8 @@ WHERE id_agendamento = 1001;
 UPDATE agendamento
 SET status_agendamento = 'Concluído'
 WHERE id_agendamento = 1002;
+
+-- 6. Marca agendamento 1004 como Concluído
+UPDATE agendamento
+SET status_agendamento = 'Concluído'
+WHERE id_agendamento = 1004;
