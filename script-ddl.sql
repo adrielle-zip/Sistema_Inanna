@@ -142,11 +142,24 @@ forma_pagamento VARCHAR(30) NOT NULL,
 CONSTRAINT chk_forma_pagamento CHECK (forma_pagamento IN ('Cartão de Crédito', 'Cartão de Débito', 'Pix', 'Dinheiro')),
 status VARCHAR(20) NOT NULL DEFAULT 'Pendente',
 CONSTRAINT chk_status_pagamento CHECK (status IN ('Pendente', 'Pago', 'Reembolsado', 'Cancelado')),
-    -- vai ficar vinculado com a fidelidade
-    pontos_gerados INT UNSIGNED NOT NULL DEFAULT 0,
-    -- agora eu vou colocar o relacionamento com o agendamento, porque cada pagamento pertence a um agendamento
-    id_agendamento INT UNSIGNED NOT NULL,
-    CONSTRAINT FK_pagamento_agendamento
-        FOREIGN KEY (id_agendamento) REFERENCES agendamento(id_agendamento)
-        ON DELETE CASCADE
+-- vai ficar vinculado com a fidelidade
+pontos_gerados INT UNSIGNED NOT NULL DEFAULT 0,
+-- agora eu vou colocar o relacionamento com o agendamento, porque cada pagamento pertence a um agendamento
+id_agendamento INT UNSIGNED NOT NULL,
+CONSTRAINT FK_pagamento_agendamento
+  FOREIGN KEY (id_agendamento) REFERENCES agendamento(id_agendamento)
+ON DELETE CASCADE
 );
+
+-- ETAPA 1: EVOLUÇÃO DA ESTRUTURA DO BANCO (ALTER TABLE)
+
+-- Alteração 1: Tabela agendamento
+-- Regra de negócio: A gestão precisou acompanhar o ciclo de vida do atendimento
+-- (se foi apenas agendado, concluído, cancelado ou não compareceu) e manter
+-- padronizado o campo de horário para controle da agenda.
+ALTER TABLE agendamento
+ADD COLUMN status_agendamento VARCHAR(20) NOT NULL DEFAULT 'Agendado'
+CHECK (status_agendamento IN ('Agendado', 'Concluído', 'Cancelado', 'Não Compareceu'));
+
+ALTER TABLE agendamento
+    MODIFY COLUMN horario TIME NOT NULL;
