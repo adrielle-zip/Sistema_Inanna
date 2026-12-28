@@ -67,3 +67,10 @@ WHERE id_pagamento IN (9001, 9002, 9003,);
 -- (9001, 180.00, 'Pago', 0, 1001)
 -- (9002, 850.00, 'Pago', 0, 1002)
 -- (9003, 1200.00, 'Pendente', 0, 1003)
+
+-- 8. Serviço que teve reajuste de preço após os primeiros meses de operação
+SELECT id_servico, nome, preco
+FROM servico
+WHERE id_servico = 501;
+-- Resultado encontrado:
+-- (501, 'Limpeza de Pele Profunda', 180.00)
