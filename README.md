@@ -65,4 +65,6 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto incluem:
 # DIAGRAMA ENTIDADE E RELACIONAMENTO
 <img width="1344" height="756" alt="DIAGRAMA-ER" src="https://github.com/user-attachments/assets/dc3658ea-dd53-47ee-88cf-2d49fd424b1a" />
 
+# DIAGRAMA RELACIONAL
+<img width="1344" height="756" alt="DIAGRAMA-RELACIONAL" src="https://github.com/user-attachments/assets/755f8e28-08f9-4418-9b70-5a1fe2004f43" />
 
