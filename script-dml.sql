@@ -19,3 +19,12 @@ INSERT INTO EstabelecimentoEmail (id_estabelecimento, email, setor, ativo) VALUE
 (40, 'lagoanova@inannaestetica.com', 'Recepção', TRUE),
 (50, 'capimmacio@inannaestetica.com', 'Financeiro', TRUE);
 
+-- Cenário 2 — Contratação da Equipe de Especialistas:
+-- Para iniciar os atendimentos, a clínica contratou 5 profissionais especializados e criou seus e-mails corporativos.
+-- Inserindo Profissionais (Especialistas da Clínica)
+INSERT INTO profissional (id_profissional, nome, cpf, telefone, cargo, status) VALUES
+(100, 'Dra. Beatriz Pinheiro', '44455566677', '84995554444', 'Biomédica Esteta', 'Ativo'),
+(200, 'Dr. Thiago Medeiros', '55566677788', '84994443333', 'Dermatologista', 'Ativo'),
+(300, 'Carla Vieira', '66677788899', '84993332222', 'Esteticista', 'Ativo'),
+(400, 'Fernanda Lima', '77788899900', '84992221111', 'Fisioterapeuta Dermatofuncional', 'Ativo'),
+(500, 'Dr. Rafael Costa', '88899900011', '84991110000', 'Tricologista', 'Ativo');
