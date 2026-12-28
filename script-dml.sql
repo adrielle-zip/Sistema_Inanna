@@ -86,3 +86,12 @@ INSERT INTO agendamento (id_agendamento, data_agendamento, horario, observacao, 
 (1003, '2026-11-11', '10:00:00', 'Retorno de procedimento anterior.', 2, 20, 200, 503),
 (1004, '2026-11-12', '09:00:00', 'Primeira sessão do pacote corporal.', 4, 30, 400, 504),
 (1005, '2026-11-12', '16:00:00', 'Avaliação de queda capilar.', 5, 40, 500, 505);
+
+-- Inserindo Pagamentos (Financeiro atrelado rigorosamente aos centavos do DECIMAL)
+INSERT INTO pagamento (id_pagamento, valor, data_pagamento, forma_pagamento, status, id_agendamento) VALUES
+(9001, 180.00, '2026-11-10', 'Pix', 'Pago', 1001),
+(9002, 850.00, '2026-11-10', 'Cartão de Crédito', 'Pago', 1002),
+(9003, 1200.00, '2026-11-11', 'Pix', 'Pendente', 1003),
+(9004, 220.00, '2026-11-12', 'Cartão de Débito', 'Pago', 1004),
+(9005, 450.00, '2026-11-12', 'Dinheiro', 'Pago', 1005);
+
