@@ -102,3 +102,32 @@ WHERE c.id_categoria = 5;
 -- Resultado encontrado:
 -- (5, 'Laser e Depilação', NULL)
 -- Dependência: 0 serviços vinculados, exclusão direta segura.
+
+-- ETAPA 3: RELATÓRIOS GERENCIAIS E ANÁLISES CRUZADAS
+
+-- 3.1. Relatório de Cruzamento Completo (INNER JOIN + ORDER BY)
+-- Pergunta de negócio: Quais agendamentos foram realizados, para qual cliente,
+-- em qual unidade, com qual profissional, procedimento e valor cobrado?
+SELECT 
+    a.id_agendamento AS 'ID',
+    DATE_FORMAT(a.data_agendamento, '%d/%m/%Y') AS 'Data',
+    c.nome AS 'Cliente',
+    est.nome_fantasia AS 'Unidade',
+    p.nome AS 'Profissional',
+    s.nome AS 'Serviço',
+    pag.valor AS 'Valor (R$)',
+    a.status_agendamento AS 'Status'
+FROM agendamento a
+INNER JOIN cliente c ON a.id_cliente = c.id_cliente
+INNER JOIN estabelecimento est ON a.id_estabelecimento = est.id_estabelecimento
+INNER JOIN profissional p ON a.id_profissional = p.id_profissional
+INNER JOIN servico s ON a.id_servico = s.id_servico
+INNER JOIN pagamento pag ON a.id_agendamento = pag.id_agendamento
+ORDER BY a.data_agendamento DESC, pag.valor DESC;
+-- Resultado tabular:
+-- | ID   | Data       | Cliente              | Unidade                     | Profissional          | Serviço                          | Valor (R$) | Status    |
+-- | 1005 | 12/11/2026 | Pedro Henrique Alves | Inanna - Unidade Lagoa Nova | Dr. Rafael Costa      | Intradermoterapia Capilar        | 450.00     | Agendado  |
+-- | 1004 | 12/11/2026 | Camila Ferreira Dias | Inanna - Unidade Petrópolis | Fernanda Lima         | Drenagem Linfática Método Renata | 220.00     | Concluído |
+-- | 1003 | 11/11/2026 | Mariana Costa Souza  | Inanna - Unidade Tirol      | Dr. Thiago Medeiros   | Preenchimento Labial             | 1200.00    | Agendado  |
+-- | 1002 | 10/11/2026 | Juliana Mendes Rocha | Inanna - Unidade Ponta Negra| Dra. Beatriz Pinheiro | Aplicação de Toxina Botulínica   | 850.00     | Concluído |
+-- | 1001 | 10/11/2026 | Juliana Mendes Rocha | Inanna - Unidade Ponta Negra| Carla Vieira          | Limpeza de Pele Profunda         | 180.00     | Concluído |
